@@ -1,1 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | YOUR NAME</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      padding: 40px 5%;
+      line-height: 1.6;
+    }
+    header { text-align: center; margin-bottom: 60px; }
+    nav { display: flex; justify-content: center; gap: 30px; margin-bottom: 35px; }
+    nav a {
+      text-decoration: none;
+      color: #111111;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    nav a:hover, nav a.active { opacity: 0.5; }
+    .monogram { font-size: 28px; font-weight: 700; letter-spacing: 3px; margin-bottom: 5px; }
+    .site-title { font-size: 14px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; }
+
+    /* Minimalist Form */
+    .contact-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .contact-container p {
+      font-size: 14px;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #333333;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: #111111;
+    }
+    button {
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+
+    footer { text-align: center; margin-top: 80px; padding-bottom: 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="monogram">YN</div>
+    <h1 class="site-title">YOUR NAME</h1>
+  </header>
+
+  <main class="contact-container">
+    <p>For bookings, editorial assignments, or print inquiries, send a message below.</p>
+    
+    <!-- Replace YOUR_FORM_ID with your free Formspree ID -->
+    <form action="https://formspree.io" method="POST">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="subject" placeholder="Project / Shoot Date">
+      <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
 
