@@ -12,6 +12,11 @@
       padding: 0;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: #ffffff;
       color: #111111;
@@ -61,29 +66,34 @@
       text-transform: uppercase;
     }
 
-    /* Justified Equal-Height Photo Rows */
+    /* Editorial Photo Rows (Strict Viewport Lock) */
     .gallery {
       display: flex;
       flex-direction: column;
-      gap: 16px; /* Space between rows */
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .photo-row {
-      display: flex;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
       gap: 16px;
       width: 100%;
-      overflow: hidden; /* Prevents any accidental horizontal scroll */
     }
 
     .photo-row img {
-      height: 450px;     /* Slightly shorter base height helps 3-photo rows fit cleanly */
-      width: 0;          /* Forces Flexbox to calculate width proportionally instead of overflowing */
-      min-width: 0;      /* Overrides browser default min-width: auto on flex items */
-      flex: 1 1 auto;    /* Allows images to both grow AND shrink to fit the row */
+      width: 100%;
+      height: 450px;
       object-fit: cover;
       display: block;
       cursor: zoom-in;
       transition: opacity 0.2s;
+    }
+
+    .photo-row img:hover {
+      opacity: 0.92;
     }
 
     /* Footer */
@@ -103,7 +113,8 @@
     /* Mobile Responsiveness */
     @media (max-width: 768px) {
       .photo-row {
-        flex-direction: column;
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
       }
       .photo-row img {
         width: 100%;
@@ -124,7 +135,7 @@
   </header>
 
   <main class="gallery" id="work">
-    <!-- Row 1: Mix vertical and horizontal shots freely -->
+    <!-- Row 1 -->
     <div class="photo-row">
       <img src="images/photo1.jpg" alt="Portfolio image 1">
       <img src="images/photo2.jpg" alt="Portfolio image 2">
@@ -138,11 +149,11 @@
       <img src="images/photo-6.jpg" alt="Portfolio image 6">
     </div>
 
-       <!-- Row 3 -->
+    <!-- Row 3 -->
     <div class="photo-row">
-      <img src="images/photo-7.jpg" alt="Portfolio image 4">
-      <img src="images/photo-8.jpg" alt="Portfolio image 5">
-      <img src="images/photo-9.jpg" alt="Portfolio image 6">
+      <img src="images/photo-7.jpg" alt="Portfolio image 7">
+      <img src="images/photo-8.jpg" alt="Portfolio image 8">
+      <img src="images/photo-9.jpg" alt="Portfolio image 9">
     </div>
   </main>
 
@@ -150,12 +161,9 @@
     <p class="bio-line">Photographer, Film & Digital Portraits, Kansas City</p>
     <nav>
       <a href="#work">Work</a>
-      <a href="#editorials">Editorials</a>
-      <a href="#diary">Diary</a>
       <a href="#about">About</a>
     </nav>
   </footer>
 
 </body>
 </html>
-
