@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HSL</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{max-width:100%;overflow-x:hidden}
@@ -16,6 +17,7 @@ nav a{color:#111;text-decoration:none;font-size:11px;letter-spacing:2px;text-tra
 .photo-row{display:flex;gap:4px;width:100%}
 .photo-row img{width:0;height:auto;display:block;cursor:zoom-in;transition:opacity .2s}
 .photo-row img:hover{opacity:.92}
+
 .lightbox{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:40px 80px;background:#fffffff7}
 .lightbox.open{display:flex}
 .lightbox img{max-width:85%;max-height:90vh;object-fit:contain}
@@ -24,42 +26,150 @@ nav a{color:#111;text-decoration:none;font-size:11px;letter-spacing:2px;text-tra
 .lightbox-arrow{top:50%;transform:translateY(-50%);padding:20px;font-size:32px}
 .lightbox-prev{left:20px}.lightbox-next{right:20px}
 .photo-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px}
-footer{text-align:center;margin-top:80px;padding-bottom:40px}.bio-line{font-size:14px;margin-bottom:30px}
+
+footer{text-align:center;margin-top:80px;padding-bottom:40px}
+.bio-line{font-size:14px;margin-bottom:30px}
 .mobile-header,.mobile-menu{display:none}
+
 @media(max-width:768px){
-body{padding:70px 5% 40px}.desktop-nav{display:none}
+body{padding:70px 5% 40px}
+.desktop-nav{display:none}
 .mobile-header{position:fixed;top:0;left:0;z-index:900;width:100%;height:58px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e5e5e5}
-.mobile-name{font-size:13px;letter-spacing:3px}.menu-toggle{width:28px;border:0;background:none;cursor:pointer}
+.mobile-name{font-size:13px;letter-spacing:3px}
+.menu-toggle{width:28px;border:0;background:none;cursor:pointer}
 .menu-toggle span{display:block;height:1px;margin:5px 0;background:#111;transition:.25s}
 .mobile-menu{position:fixed;top:58px;left:0;z-index:899;display:flex;flex-direction:column;gap:18px;width:100%;padding:24px 5%;background:#fff;border-bottom:1px solid #e5e5e5;transform:translateY(-130%);transition:.3s}
-.mobile-menu.open{transform:translateY(0)}.photo-row{flex-direction:column}.photo-row img{width:100%!important;flex:none!important}.lightbox{padding:30px 20px}.lightbox img{max-width:100%}
+.mobile-menu.open{transform:translateY(0)}
+.photo-row{flex-direction:column}
+.photo-row img{width:100%!important;flex:none!important}
+.lightbox{padding:30px 20px}
+.lightbox img{max-width:100%}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="mobile-header"><div class="mobile-name">HSL</div><button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
-<nav class="desktop-nav"><a href="#work">Work</a><div class="monogram">HSL</div><a href="booking.html">Book</a></nav>
-<nav class="mobile-menu"><a href="#work">Work</a><a href="booking.html">Book</a></nav>
+<div class="mobile-header">
+  <div class="mobile-name">HSL</div>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<nav class="desktop-nav">
+  <a href="/#work">Work</a>
+  <div class="monogram">HSL</div>
+  <a href="/booking/">Book</a>
+</nav>
+
+<nav class="mobile-menu">
+  <a href="/#work">Work</a>
+  <a href="/booking/">Book</a>
+</nav>
 </header>
 
 <main class="gallery" id="work">
-<div class="photo-row"><img src="images/photo1.jpg" alt="Portfolio image 1"><img src="images/photo2.jpg" alt="Portfolio image 2"><img src="images/photo3.jpg" alt="Portfolio image 3"></div>
-<div class="photo-row"><img src="images/photo4.jpg" alt="Portfolio image 4"><img src="images/photo5.jpg" alt="Portfolio image 5"><img src="images/photo6.jpg" alt="Portfolio image 6"></div>
-<div class="photo-row"><img src="images/photo7.jpg" alt="Portfolio image 7"><img src="images/photo8.jpg" alt="Portfolio image 8"><img src="images/photo9.jpg" alt="Portfolio image 9"></div>
-<div class="photo-row"><img src="images/photo10.jpg" alt="Portfolio image 10"><img src="images/photo11.jpg" alt="Portfolio image 11"><img src="images/photo12.jpg" alt="Portfolio image 12"></div>
+<div class="photo-row">
+<img src="images/photo1.jpg" alt="Portfolio image 1">
+<img src="images/photo2.jpg" alt="Portfolio image 2">
+<img src="images/photo3.jpg" alt="Portfolio image 3">
+</div>
+
+<div class="photo-row">
+<img src="images/photo4.jpg" alt="Portfolio image 4">
+<img src="images/photo5.jpg" alt="Portfolio image 5">
+<img src="images/photo6.jpg" alt="Portfolio image 6">
+</div>
+
+<div class="photo-row">
+<img src="images/photo7.jpg" alt="Portfolio image 7">
+<img src="images/photo8.jpg" alt="Portfolio image 8">
+<img src="images/photo9.jpg" alt="Portfolio image 9">
+</div>
+
+<div class="photo-row">
+<img src="images/photo10.jpg" alt="Portfolio image 10">
+<img src="images/photo11.jpg" alt="Portfolio image 11">
+<img src="images/photo12.jpg" alt="Portfolio image 12">
+</div>
 </main>
 
-<div class="lightbox" id="lightbox"><button class="lightbox-close" aria-label="Close">&times;</button><button class="lightbox-arrow lightbox-prev" aria-label="Previous">&#10094;</button><img id="lightbox-img" alt=""><button class="lightbox-arrow lightbox-next" aria-label="Next">&#10095;</button><div class="photo-counter" id="photo-counter"></div></div>
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" aria-label="Close">&times;</button>
+<button class="lightbox-arrow lightbox-prev" aria-label="Previous">&#10094;</button>
+<img id="lightbox-img" alt="">
+<button class="lightbox-arrow lightbox-next" aria-label="Next">&#10095;</button>
+<div class="photo-counter" id="photo-counter"></div>
+</div>
 
-<footer><p class="bio-line">Photographer, Film & Digital Portraits, Kansas City</p><nav><a href="#work">Work</a><a href="booking.html">Book</a></nav></footer>
+<footer>
+<p class="bio-line">Photographer, Film & Digital Portraits, Kansas City</p>
+<nav>
+<a href="/#work">Work</a>
+<a href="/booking/">Book</a>
+</nav>
+</footer>
 
 <script>
-const photos=[...document.querySelectorAll(".photo-row img")],box=document.querySelector("#lightbox"),big=document.querySelector("#lightbox-img"),counter=document.querySelector("#photo-counter");let current=0;
-photos.forEach((img,i)=>{const size=()=>{if(img.naturalWidth)img.style.flex=`${img.naturalWidth/img.naturalHeight} 1 0%`};img.complete?size():img.onload=size;img.onclick=()=>{current=i;show();box.classList.add("open")}});
-function show(){current=(current+photos.length)%photos.length;big.src=photos[current].src;big.alt=photos[current].alt;counter.textContent=`${current+1} / ${photos.length}`}
-document.querySelector(".lightbox-prev").onclick=()=>{current--;show()};document.querySelector(".lightbox-next").onclick=()=>{current++;show()};document.querySelector(".lightbox-close").onclick=()=>box.classList.remove("open");document.onkeydown=e=>{if(e.key=="Escape")box.classList.remove("open");if(e.key=="ArrowLeft")current--,show();if(e.key=="ArrowRight")current++,show()};
-const button=document.querySelector(".menu-toggle"),menu=document.querySelector(".mobile-menu");button.onclick=()=>{const open=menu.classList.toggle("open");button.setAttribute("aria-expanded",open)}
+const photos=[...document.querySelectorAll(".photo-row img")];
+const box=document.querySelector("#lightbox");
+const big=document.querySelector("#lightbox-img");
+const counter=document.querySelector("#photo-counter");
+let current=0;
+
+photos.forEach((img,i)=>{
+  const size=()=>{
+    if(img.naturalWidth){
+      img.style.flex=`${img.naturalWidth/img.naturalHeight} 1 0%`;
+    }
+  };
+
+  img.complete?size():img.onload=size;
+
+  img.onclick=()=>{
+    current=i;
+    show();
+    box.classList.add("open");
+  };
+});
+
+function show(){
+  current=(current+photos.length)%photos.length;
+  big.src=photos[current].src;
+  big.alt=photos[current].alt;
+  counter.textContent=`${current+1} / ${photos.length}`;
+}
+
+document.querySelector(".lightbox-prev").onclick=()=>{
+  current--;
+  show();
+};
+
+document.querySelector(".lightbox-next").onclick=()=>{
+  current++;
+  show();
+};
+
+document.querySelector(".lightbox-close").onclick=()=>{
+  box.classList.remove("open");
+};
+
+document.onkeydown=e=>{
+  if(e.key==="Escape")box.classList.remove("open");
+  if(e.key==="ArrowLeft"){current--;show()}
+  if(e.key==="ArrowRight"){current++;show()}
+};
+
+const button=document.querySelector(".menu-toggle");
+const menu=document.querySelector(".mobile-menu");
+
+button.onclick=()=>{
+  const open=menu.classList.toggle("open");
+  button.setAttribute("aria-expanded",open);
+};
 </script>
+
 </body>
 </html>
