@@ -70,16 +70,20 @@
 
     .photo-row {
       display: flex;
-      gap: 16px; /* Space between photos */
+      gap: 16px;
       width: 100%;
+      overflow: hidden; /* Prevents any accidental horizontal scroll */
     }
 
     .photo-row img {
-      height: 480px; /* Uniform height per row */
-      width: auto;
-      flex-grow: 1;
+      height: 450px;     /* Slightly shorter base height helps 3-photo rows fit cleanly */
+      width: 0;          /* Forces Flexbox to calculate width proportionally instead of overflowing */
+      min-width: 0;      /* Overrides browser default min-width: auto on flex items */
+      flex: 1 1 auto;    /* Allows images to both grow AND shrink to fit the row */
       object-fit: cover;
       display: block;
+      cursor: zoom-in;
+      transition: opacity 0.2s;
     }
 
     /* Footer */
