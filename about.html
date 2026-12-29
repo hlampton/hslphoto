@@ -1,1 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | YOUR NAME</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      padding: 40px 5%;
+      line-height: 1.6;
+    }
+    header { text-align: center; margin-bottom: 60px; }
+    nav { display: flex; justify-content: center; gap: 30px; margin-bottom: 35px; }
+    nav a {
+      text-decoration: none;
+      color: #111111;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    nav a:hover, nav a.active { opacity: 0.5; }
+    .monogram { font-size: 28px; font-weight: 700; letter-spacing: 3px; margin-bottom: 5px; }
+    .site-title { font-size: 14px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; }
+
+    /* About Layout */
+    .about-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .about-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bio-text h2 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+    .bio-text p {
+      font-size: 14px;
+      color: #333333;
+      margin-bottom: 25px;
+    }
+
+    footer { text-align: center; margin-top: 80px; padding-bottom: 40px; }
+
+    @media (max-width: 768px) {
+      .about-container { grid-template-columns: 1fr; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Work</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="monogram">YN</div>
+    <h1 class="site-title">YOUR NAME</h1>
+  </header>
+
+  <main class="about-container">
+    <img src="images/portrait.jpg" alt="Portrait of photographer">
+    <div class="bio-text">
+      <h2>Biography</h2>
+      <p>Write a short paragraph here about your photography style, approach to film or digital work, and where you are based.</p>
+      
+      <h2>Selected Clients & Publications</h2>
+      <p>Client One, Magazine Two, Brand Three, Studio Four</p>
+
+      <h2>Direct Inquiries</h2>
+      <p>hello@yourdomain.com<br>@yourinstagram</p>
+    </div>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
 
