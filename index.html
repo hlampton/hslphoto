@@ -1,3 +1,6 @@
+Here is your full code with the image gaps changed from `16px` to `4px`:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,12 +58,12 @@ nav a:hover{
 .gallery{
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:4px;
 }
 
 .photo-row{
   display:flex;
-  gap:16px;
+  gap:4px;
   width:100%;
 }
 
@@ -182,15 +185,12 @@ footer{
     top:0;
     left:0;
     z-index:900;
-
     display:flex;
     align-items:center;
     justify-content:space-between;
-
     width:100%;
     height:58px;
     padding:0 5%;
-
     background:#fff;
     border-bottom:1px solid #e5e5e5;
   }
@@ -220,17 +220,13 @@ footer{
     top:58px;
     left:0;
     z-index:899;
-
     display:flex;
     flex-direction:column;
     gap:18px;
-
     width:100%;
     padding:24px 5%;
-
     background:#fff;
     border-bottom:1px solid #e5e5e5;
-
     transform:translateY(-130%);
     transition:.3s;
   }
@@ -249,6 +245,7 @@ footer{
 
   .photo-row{
     flex-direction:column;
+    gap:4px;
   }
 
   .photo-row img{
@@ -327,8 +324,6 @@ footer{
   </div>
 
 </main>
-
-<!-- Full-screen lightbox with navigation -->
 
 <div class="lightbox" id="lightbox">
 
@@ -485,3 +480,4 @@ document.querySelectorAll(".mobile-menu a").forEach(link => {
 
 </body>
 </html>
+```
