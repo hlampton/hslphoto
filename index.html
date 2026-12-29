@@ -1,1 +1,154 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUR NAME | Photographer</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      padding: 40px 5%;
+      line-height: 1.5;
+    }
+
+    /* Header & Navigation */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #111111;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+    .monogram {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 5px;
+    }
+
+    .site-title {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Justified Equal-Height Photo Rows */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 16px; /* Space between rows */
+    }
+
+    .photo-row {
+      display: flex;
+      gap: 16px; /* Space between photos */
+      width: 100%;
+    }
+
+    .photo-row img {
+      height: 480px; /* Uniform height per row */
+      width: auto;
+      flex-grow: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      padding-bottom: 40px;
+    }
+
+    .bio-line {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-bottom: 30px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .photo-row {
+        flex-direction: column;
+      }
+      .photo-row img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#editorials">Editorials</a>
+      <a href="#diary">Diary</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="monogram">YN</div>
+    <h1 class="site-title">YOUR NAME</h1>
+  </header>
+
+  <main class="gallery" id="work">
+    <!-- Row 1: Mix vertical and horizontal shots freely -->
+    <div class="photo-row">
+      <img src="images/photo1.jpg" alt="Portfolio image 1">
+      <img src="images/photo2.jpg" alt="Portfolio image 2">
+      <img src="images/photo3.jpg" alt="Portfolio image 3">
+    </div>
+
+    <!-- Row 2 -->
+    <div class="photo-row">
+      <img src="images/photo4.jpg" alt="Portfolio image 4">
+      <img src="images/photo5.jpg" alt="Portfolio image 5">
+      <img src="images/photo6.jpg" alt="Portfolio image 6">
+    </div>
+  </main>
+
+  <footer>
+    <p class="bio-line">Photographer, your specialty, your city based</p>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#editorials">Editorials</a>
+      <a href="#diary">Diary</a>
+      <a href="#about">About</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
 
