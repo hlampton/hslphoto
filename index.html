@@ -24,7 +24,8 @@ nav a{color:#111;text-decoration:none;font-size:11px;letter-spacing:2px;text-tra
 .lightbox button{position:absolute;border:0;background:transparent;color:#111;cursor:pointer}
 .lightbox-close{top:18px;right:28px;font-size:36px}
 .lightbox-arrow{top:50%;transform:translateY(-50%);padding:20px;font-size:32px}
-.lightbox-prev{left:20px}.lightbox-next{right:20px}
+.lightbox-prev{left:20px}
+.lightbox-next{right:20px}
 .photo-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px}
 
 footer{text-align:center;margin-top:80px;padding-bottom:40px}
@@ -51,62 +52,64 @@ body{padding:70px 5% 40px}
 <body>
 
 <header>
-<div class="mobile-header">
-  <div class="mobile-name">HSL</div>
-  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</div>
+  <div class="mobile-header">
+    <div class="mobile-name">HSL</div>
 
-<nav class="desktop-nav">
-  <a href="index.html#work">Work</a>
-  <div class="monogram">HSL</div>
-  <a href="booking.html">Book</a>
-</nav>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
 
-<nav class="mobile-menu">
-  <a href="../#work">Work</a>
-    <a href="./">Book</a>
-</nav>
-  
+  <nav class="desktop-nav">
+    <a href="/#work">Work</a>
+    <div class="monogram">HSL</div>
+    <a href="/booking/">Book</a>
+  </nav>
+
+  <nav class="mobile-menu">
+    <a href="/#work">Work</a>
+    <a href="/booking/">Book</a>
+  </nav>
 </header>
 
 <main class="gallery" id="work">
-<div class="photo-row">
-<img src="images/photo1.jpg" alt="Portfolio image 1">
-<img src="images/photo2.jpg" alt="Portfolio image 2">
-<img src="images/photo3.jpg" alt="Portfolio image 3">
-</div>
+  <div class="photo-row">
+    <img src="images/photo1.jpg" alt="Portfolio image 1">
+    <img src="images/photo2.jpg" alt="Portfolio image 2">
+    <img src="images/photo3.jpg" alt="Portfolio image 3">
+  </div>
 
-<div class="photo-row">
-<img src="images/photo4.jpg" alt="Portfolio image 4">
-<img src="images/photo5.jpg" alt="Portfolio image 5">
-<img src="images/photo6.jpg" alt="Portfolio image 6">
-</div>
+  <div class="photo-row">
+    <img src="images/photo4.jpg" alt="Portfolio image 4">
+    <img src="images/photo5.jpg" alt="Portfolio image 5">
+    <img src="images/photo6.jpg" alt="Portfolio image 6">
+  </div>
 
-<div class="photo-row">
-<img src="images/photo7.jpg" alt="Portfolio image 7">
-<img src="images/photo8.jpg" alt="Portfolio image 8">
-<img src="images/photo9.jpg" alt="Portfolio image 9">
-</div>
+  <div class="photo-row">
+    <img src="images/photo7.jpg" alt="Portfolio image 7">
+    <img src="images/photo8.jpg" alt="Portfolio image 8">
+    <img src="images/photo9.jpg" alt="Portfolio image 9">
+  </div>
 
-<div class="photo-row">
-<img src="images/photo10.jpg" alt="Portfolio image 10">
-<img src="images/photo11.jpg" alt="Portfolio image 11">
-<img src="images/photo12.jpg" alt="Portfolio image 12">
-</div>
+  <div class="photo-row">
+    <img src="images/photo10.jpg" alt="Portfolio image 10">
+    <img src="images/photo11.jpg" alt="Portfolio image 11">
+    <img src="images/photo12.jpg" alt="Portfolio image 12">
+  </div>
 </main>
 
 <div class="lightbox" id="lightbox">
-<button class="lightbox-close" aria-label="Close">&times;</button>
-<button class="lightbox-arrow lightbox-prev" aria-label="Previous">&#10094;</button>
-<img id="lightbox-img" alt="">
-<button class="lightbox-arrow lightbox-next" aria-label="Next">&#10095;</button>
-<div class="photo-counter" id="photo-counter"></div>
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <button class="lightbox-arrow lightbox-prev" aria-label="Previous">&#10094;</button>
+  <img id="lightbox-img" alt="">
+  <button class="lightbox-arrow lightbox-next" aria-label="Next">&#10095;</button>
+  <div class="photo-counter" id="photo-counter"></div>
 </div>
 
 <footer>
-<p class="bio-line">Photographer, Film & Digital Portraits, Kansas City</p>
+  <p class="bio-line">Photographer, Film & Digital Portraits, Kansas City</p>
 </footer>
 
 <script>
@@ -123,7 +126,7 @@ photos.forEach((img,i)=>{
     }
   };
 
-  img.complete?size():img.onload=size;
+  img.complete ? size() : img.addEventListener("load",size);
 
   img.onclick=()=>{
     current=i;
@@ -153,11 +156,11 @@ document.querySelector(".lightbox-close").onclick=()=>{
   box.classList.remove("open");
 };
 
-document.onkeydown=e=>{
+document.addEventListener("keydown",e=>{
   if(e.key==="Escape")box.classList.remove("open");
   if(e.key==="ArrowLeft"){current--;show()}
   if(e.key==="ArrowRight"){current++;show()}
-};
+});
 
 const button=document.querySelector(".menu-toggle");
 const menu=document.querySelector(".mobile-menu");
