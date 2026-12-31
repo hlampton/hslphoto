@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,58 +9,26 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{max-width:100%;overflow-x:hidden}
-body{background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:40px 5%;line-height:1.5}
+
+body{
+  background:#fff;
+  color:#111;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  padding:40px 5%;
+  line-height:1.5;
+}
+
 header{text-align:center;margin-bottom:50px}
-.desktop-nav{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:35px}
-nav a{color:#111;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.monogram{font-size:28px;font-weight:700;letter-spacing:3px}
-.gallery{display:flex;flex-direction:column;gap:4px}
-.photo-row{display:flex;gap:4px;width:100%}
-.photo-row img{width:0;height:auto;display:block;cursor:zoom-in;transition:opacity .2s}
-.photo-row img:hover{opacity:.92}
 
-.lightbox{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:40px 80px;background:#fffffff7}
-.lightbox.open{display:flex}
-.lightbox img{max-width:85%;max-height:90vh;object-fit:contain}
-.lightbox button{position:absolute;border:0;background:transparent;color:#111;cursor:pointer}
-.lightbox-close{top:18px;right:28px;font-size:36px}
-.lightbox-arrow{top:50%;transform:translateY(-50%);padding:20px;font-size:32px}
-.lightbox-prev{left:20px}
-.lightbox-next{right:20px}
-.photo-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px}
-
-footer{text-align:center;margin-top:80px;padding-bottom:40px}
-.bio-line{font-size:14px;margin-bottom:30px}
-.mobile-header,.mobile-menu{display:none}
-
-@media(max-width:768px){
-body{padding:70px 5% 40px}
-.desktop-nav{display:none}
-.mobile-header{
-  position:fixed;
-  top:0;
-  left:0;
-  z-index:900;
-  width:100%;
-  height:58px;
-  padding:0 5%;
+.desktop-nav{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  background:#fff;
-  border-bottom:1px solid #e5e5e5;
+  justify-content:center;
+  gap:30px;
+  margin-bottom:35px;
 }
 
-.mobile-name{
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:15px;
-  letter-spacing:3px;
-  font-weight:700;
-}
-
-.mobile-link{
+nav a{
   color:#111;
   text-decoration:none;
   font-size:11px;
@@ -67,49 +36,229 @@ body{padding:70px 5% 40px}
   text-transform:uppercase;
 }
 
-.menu-toggle{
-  width:28px;
-  border:0;
-  background:none;
-  cursor:pointer;
-  padding:0;
+.monogram{
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:3px;
 }
-.menu-toggle span{
+
+.gallery{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.photo-row{
+  display:flex;
+  gap:4px;
+  width:100%;
+}
+
+.photo-row img{
+  width:0;
+  height:auto;
   display:block;
-  height:1px;
-  margin:5px 0;
-  background:#111;
+  cursor:zoom-in;
+  transition:opacity .2s;
 }
-.mobile-name{font-size:13px;letter-spacing:3px}
-.menu-toggle{width:28px;border:0;background:none;cursor:pointer}
-.menu-toggle span{display:block;height:1px;margin:5px 0;background:#111;transition:.25s}
-.mobile-menu{position:fixed;top:58px;left:0;z-index:899;display:flex;flex-direction:column;gap:18px;width:100%;padding:24px 5%;background:#fff;border-bottom:1px solid #e5e5e5;transform:translateY(-130%);transition:.3s}
-.mobile-menu.open{transform:translateY(0)}
-.photo-row{flex-direction:column}
-.photo-row img{width:100%!important;flex:none!important}
-.lightbox{padding:30px 20px}
-.lightbox img{max-width:100%}
+
+.photo-row img:hover{opacity:.92}
+
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:40px 80px;
+  background:#fffffff7;
 }
+
+.lightbox.open{display:flex}
+
+.lightbox img{
+  max-width:85%;
+  max-height:90vh;
+  object-fit:contain;
+}
+
+.lightbox button{
+  position:absolute;
+  border:0;
+  background:transparent;
+  color:#111;
+  cursor:pointer;
+}
+
+.lightbox-close{
+  top:18px;
+  right:28px;
+  font-size:36px;
+}
+
+.lightbox-arrow{
+  top:50%;
+  transform:translateY(-50%);
+  padding:20px;
+  font-size:32px;
+}
+
+.lightbox-prev{left:20px}
+.lightbox-next{right:20px}
+
+.photo-counter{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+footer{
+  text-align:center;
+  margin-top:80px;
+  padding-bottom:40px;
+}
+
+.bio-line{
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+.mobile-header,.mobile-menu{display:none}
+
+/* MOBILE NAVIGATION */
+
+@media(max-width:768px){
+
+  body{
+    padding:70px 5% 40px;
+  }
+
+  .desktop-nav{display:none}
+
+  .mobile-header{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:900;
+    width:100%;
+    height:58px;
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border-bottom:1px solid #e5e5e5;
+  }
+
+  .mobile-work{
+    position:absolute;
+    left:5%;
+  }
+
+  .mobile-name{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:13px;
+    letter-spacing:3px;
+    font-weight:700;
+    pointer-events:none;
+  }
+
+  .mobile-link{
+    color:#111;
+    text-decoration:none;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:opacity .25s;
+  }
+
+  .mobile-book{
+    position:absolute;
+    right:17%;
+  }
+
+  .menu-toggle{
+    position:absolute;
+    right:5%;
+    width:28px;
+    border:0;
+    background:none;
+    cursor:pointer;
+    padding:0;
+  }
+
+  .menu-toggle span{
+    display:block;
+    height:1px;
+    margin:5px 0;
+    background:#111;
+    transition:.25s;
+  }
+
+  .mobile-menu{
+    position:fixed;
+    top:58px;
+    left:0;
+    z-index:899;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    width:100%;
+    padding:24px 5%;
+    background:#fff;
+    border-bottom:1px solid #e5e5e5;
+    transform:translateY(-130%);
+    transition:.3s;
+  }
+
+  .mobile-menu.open{
+    transform:translateY(0);
+  }
+
+  .photo-row{
+    flex-direction:column;
+  }
+
+  .photo-row img{
+    width:100%!important;
+    flex:none!important;
+  }
+
+  .lightbox{padding:30px 20px}
+
+  .lightbox img{max-width:100%}
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="mobile-header">
-  <a href="/#work" class="mobile-link mobile-work">Work</a>
 
-  <div class="mobile-name">HSL</div>
+  <div class="mobile-header">
 
-  <a href="/booking/" class="mobile-link mobile-book">Book</a>
+    <a href="/#work" class="mobile-link mobile-work">Work</a>
 
-  <button class="menu-toggle" aria-label="Open menu"
-    aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-</div>
+    <div class="mobile-name">HSL</div>
+
+    <a href="/booking/" class="mobile-link mobile-book">Book</a>
+
+    <button class="menu-toggle"
+      aria-label="Open menu"
+      aria-expanded="false">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+  </div>
 
   <nav class="desktop-nav">
     <a href="/#work">Work</a>
@@ -121,9 +270,11 @@ body{padding:70px 5% 40px}
     <a href="/#work">Work</a>
     <a href="/booking/">Book</a>
   </nav>
+
 </header>
 
 <main class="gallery" id="work">
+
   <div class="photo-row">
     <img src="images/photo1.jpg" alt="Portfolio image 1">
     <img src="images/photo2.jpg" alt="Portfolio image 2">
@@ -148,54 +299,70 @@ body{padding:70px 5% 40px}
     <img src="images/photo12.jpg" alt="Portfolio image 12">
   </div>
 
-    <div class="photo-row">
+  <div class="photo-row">
     <img src="images/photo13.jpg" alt="Portfolio image 13">
     <img src="images/photo14.jpg" alt="Portfolio image 14">
   </div>
 
-    <div class="photo-row">
+  <div class="photo-row">
     <img src="images/photo16.jpg" alt="Portfolio image 16">
     <img src="images/photo17.jpg" alt="Portfolio image 17">
     <img src="images/photo18.jpg" alt="Portfolio image 18">
   </div>
 
-    <div class="photo-row">
+  <div class="photo-row">
     <img src="images/photo19.jpg" alt="Portfolio image 19">
     <img src="images/photo20.jpg" alt="Portfolio image 20">
   </div>
-  
-      <div class="photo-row">
+
+  <div class="photo-row">
     <img src="images/photo22.jpg" alt="Portfolio image 22">
     <img src="images/photo23.jpg" alt="Portfolio image 23">
     <img src="images/photo24.jpg" alt="Portfolio image 24">
   </div>
 
-      <div class="photo-row">
+  <div class="photo-row">
     <img src="images/photo25.jpg" alt="Portfolio image 25">
     <img src="images/photo26.jpg" alt="Portfolio image 26">
   </div>
+
 </main>
 
 <div class="lightbox" id="lightbox">
+
   <button class="lightbox-close" aria-label="Close">&times;</button>
-  <button class="lightbox-arrow lightbox-prev" aria-label="Previous">&#10094;</button>
+
+  <button class="lightbox-arrow lightbox-prev" aria-label="Previous">
+    &#10094;
+  </button>
+
   <img id="lightbox-img" alt="">
-  <button class="lightbox-arrow lightbox-next" aria-label="Next">&#10095;</button>
+
+  <button class="lightbox-arrow lightbox-next" aria-label="Next">
+    &#10095;
+  </button>
+
   <div class="photo-counter" id="photo-counter"></div>
+
 </div>
 
 <footer>
-  <p class="bio-line">Photographer, Film & Digital Portraits, Kansas City</p>
+  <p class="bio-line">
+    Photographer, Film & Digital Portraits, Kansas City
+  </p>
 </footer>
 
 <script>
+
 const photos=[...document.querySelectorAll(".photo-row img")];
 const box=document.querySelector("#lightbox");
 const big=document.querySelector("#lightbox-img");
 const counter=document.querySelector("#photo-counter");
+
 let current=0;
 
 photos.forEach((img,i)=>{
+
   const size=()=>{
     if(img.naturalWidth){
       img.style.flex=`${img.naturalWidth/img.naturalHeight} 1 0%`;
@@ -209,13 +376,18 @@ photos.forEach((img,i)=>{
     show();
     box.classList.add("open");
   };
+
 });
 
 function show(){
+
   current=(current+photos.length)%photos.length;
+
   big.src=photos[current].src;
   big.alt=photos[current].alt;
+
   counter.textContent=`${current+1} / ${photos.length}`;
+
 }
 
 document.querySelector(".lightbox-prev").onclick=()=>{
@@ -233,27 +405,59 @@ document.querySelector(".lightbox-close").onclick=()=>{
 };
 
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")box.classList.remove("open");
-  if(e.key==="ArrowLeft"){current--;show()}
-  if(e.key==="ArrowRight"){current++;show()}
+
+  if(e.key==="Escape"){
+    box.classList.remove("open");
+  }
+
+  if(box.classList.contains("open")){
+    if(e.key==="ArrowLeft"){
+      current--;
+      show();
+    }
+
+    if(e.key==="ArrowRight"){
+      current++;
+      show();
+    }
+  }
+
 });
+
+/* MOBILE MENU */
 
 const button=document.querySelector(".menu-toggle");
 const menu=document.querySelector(".mobile-menu");
 
 button.onclick=()=>{
+
   const open=menu.classList.toggle("open");
+
   button.setAttribute("aria-expanded",open);
+
 };
-  window.addEventListener("scroll", () => {
-  const scrolled = window.scrollY > 50;
 
-  document.querySelector(".mobile-work").style.opacity =
-    scrolled ? "0" : "1";
+/* MOBILE SCROLL NAVIGATION */
 
-  document.querySelector(".mobile-book").style.opacity =
-    scrolled ? "0" : "1";
+const mobileWork=document.querySelector(".mobile-work");
+const mobileBook=document.querySelector(".mobile-book");
+
+window.addEventListener("scroll",()=>{
+
+  if(window.innerWidth<=768){
+
+    const scrolled=window.scrollY>50;
+
+    mobileWork.style.opacity=scrolled?"0":"1";
+    mobileBook.style.opacity=scrolled?"0":"1";
+
+    mobileWork.style.pointerEvents=scrolled?"none":"auto";
+    mobileBook.style.pointerEvents=scrolled?"none":"auto";
+
+  }
+
 });
+
 </script>
 
 </body>
